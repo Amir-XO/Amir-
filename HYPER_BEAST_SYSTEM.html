@@ -2,327 +2,467 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Calisthenics Hyper Beast System v1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👑 Hyper Beast System v1 — Amir & Alen</title>
 <style>
-  body{font-family:-apple-system,"SF Pro Text",Helvetica,Arial,sans-serif;
-       max-width:760px;margin:24px auto;padding:0 18px;color:#1c1c1e;line-height:1.5;}
-  h1{font-size:26px;font-weight:800;margin:28px 0 4px;}
-  h2{font-size:21px;font-weight:800;margin:30px 0 6px;border-bottom:2px solid #ff9f0a;padding-bottom:4px;}
-  h3{font-size:16px;font-weight:700;margin:18px 0 6px;color:#ff9500;}
-  p.sub{color:#636366;margin:2px 0 10px;font-size:14px;}
-  table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:14px;}
-  th{background:#f2f2f7;text-align:left;font-weight:700;}
-  th,td{border:1px solid #d1d1d6;padding:7px 10px;vertical-align:top;}
-  .cue{background:#fff8e6;border-left:3px solid #ff9f0a;padding:8px 12px;margin:8px 0 14px;
-       font-size:13px;border-radius:4px;}
-  .tag{display:inline-block;background:#1c1c1e;color:#fff;border-radius:6px;
-       padding:2px 8px;font-size:12px;margin-right:6px;}
+  :root{
+    --peri:#9aa9e3; --lav:#b6afde; --lilac:#d9c6ec; --pink:#f6acd6; --rose:#f9bcec;
+    --ink:#1e2f6f; --plum:#351a50; --wine:#400627;
+    --jet:#0e0e12; --char:#17171d; --steel:#26262f; --grey:#3a3a44; --mist:#8a8a99;
+    --line:#2e2e38;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:-apple-system,"SF Pro Display","SF Pro Text",Helvetica,Arial,sans-serif;
+    margin:0;padding:0 0 60px;color:#e9e9f0;line-height:1.55;
+    background:
+      radial-gradient(900px 500px at 15% -5%, rgba(154,169,227,.18), transparent 60%),
+      radial-gradient(900px 500px at 100% 5%, rgba(246,172,214,.18), transparent 55%),
+      #0a0a0e;
+  }
+  .wrap{max-width:840px;margin:0 auto;padding:0 16px;}
+
+  /* HERO */
+  .hero{
+    position:relative;margin:24px 0 10px;border-radius:4px;overflow:hidden;
+    background:linear-gradient(135deg,#0e0e12 0%,#17171d 55%,#1c1424 100%);
+    border:1px solid var(--line);text-align:center;padding:44px 24px 38px;
+    box-shadow:0 24px 60px rgba(0,0,0,.6);
+  }
+  .hero::before{content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,var(--peri),var(--lav),var(--lilac),var(--pink),var(--rose));
+    height:4px;}
+  .hero .crown{font-size:52px;display:block;margin-bottom:8px;filter:drop-shadow(0 6px 10px rgba(246,172,214,.4));}
+  .hero h1{margin:0;font-size:34px;font-weight:900;letter-spacing:1px;
+    background:linear-gradient(90deg,var(--peri),var(--lilac),var(--pink),var(--rose));
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero .sub{margin:10px 0 0;color:var(--mist);font-weight:600;font-size:14px;letter-spacing:.5px;text-transform:uppercase;}
+  .hero .names{margin-top:18px;}
+  .chip{display:inline-block;border-radius:2px;padding:8px 20px;margin:5px;font-size:14px;font-weight:800;letter-spacing:.5px;}
+  .chip.a{background:linear-gradient(120deg,#6b81d6,#9aa9e3);color:#0a0a0e;}
+  .chip.b{background:linear-gradient(120deg,#ef51cd,#f9bcec);color:#0a0a0e;}
+
+  /* COACH */
+  .coach{background:linear-gradient(135deg,#15151b,#1a1622);border:1px solid var(--line);
+    border-left:4px solid var(--pink);border-radius:4px;padding:18px 22px;margin:16px 0;}
+  .coach h3{margin:0 0 6px;font-size:14px;color:var(--rose);font-weight:800;letter-spacing:1px;text-transform:uppercase;}
+  .coach p{margin:6px 0;font-size:14px;color:#c8c8d6;}
+  .coach b{color:#fff;}
+
+  /* SECTION TITLES */
+  h2.sec{font-size:13px;font-weight:800;margin:38px 0 12px;color:#fff;letter-spacing:2px;
+    text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid var(--line);position:relative;}
+  h2.sec::after{content:"";position:absolute;left:0;bottom:-1px;width:60px;height:2px;
+    background:linear-gradient(90deg,var(--peri),var(--pink));}
+
+  /* DAY CARDS */
+  .day{background:#101015;border:1px solid var(--line);border-radius:4px;
+       margin:16px 0;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.45);}
+  .day-head{padding:18px 22px;border-bottom:1px solid var(--line);position:relative;}
+  .day-head::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;}
+  .day-head h3{margin:0;font-size:20px;font-weight:900;color:#fff;letter-spacing:.3px;}
+  .day-head .tag{display:block;font-size:12px;font-weight:600;color:var(--mist);margin-top:4px;letter-spacing:.3px;}
+  .day-body{padding:6px 20px 20px;}
+  .d-mon .day-head::before{background:linear-gradient(180deg,#6b81d6,#9aa9e3);}
+  .d-tue .day-head::before{background:linear-gradient(180deg,#8579c7,#b6afde);}
+  .d-wed .day-head::before{background:linear-gradient(180deg,#a071cf,#d9c6ec);}
+  .d-thu .day-head::before{background:linear-gradient(180deg,#ec54aa,#f6acd6);}
+  .d-fri .day-head::before{background:linear-gradient(180deg,#ef51cd,#f9bcec);}
+  .d-sat .day-head::before{background:linear-gradient(180deg,#7c3ebb,#f6acd6);}
+
+  h4{font-size:13px;font-weight:800;margin:18px 0 8px;color:var(--lilac);letter-spacing:.8px;text-transform:uppercase;}
+
+  /* SHARP TABLES */
+  table{border-collapse:collapse;width:100%;margin:6px 0 14px;font-size:13.5px;
+        background:#0c0c11;border:1px solid var(--line);}
+  th{background:#000;color:#fff;text-align:left;font-weight:800;padding:10px 12px;
+     font-size:12px;letter-spacing:.6px;text-transform:uppercase;border:1px solid var(--line);border-bottom:2px solid var(--grey);}
+  td{padding:9px 12px;border:1px solid var(--line);vertical-align:top;color:#d6d6e2;}
+  tbody tr:nth-child(odd){background:#121218;}
+  tbody tr:nth-child(even){background:#0c0c11;}
+  th.amir{color:#9aa9e3;} th.alen{color:#f9bcec;}
+  td.amir{color:#a3b0e5;font-weight:700;} td.alen{color:#f593e0;font-weight:700;}
+  td.ex{color:#fff;font-weight:600;}
+
+  /* CUE */
+  .cue{background:linear-gradient(135deg,#141019,#1a1320);border:1px solid var(--line);
+       border-left:3px solid var(--rose);padding:9px 14px;margin:8px 0 14px;font-size:13px;color:#c8c8d6;border-radius:3px;}
+  .cue b{color:#fff;}
+
+  .medal td:first-child{font-weight:800;white-space:nowrap;color:#fff;}
+
+  /* GLORY */
+  .glory{margin:34px 0 0;border:1px solid var(--line);border-radius:4px;padding:36px 24px;text-align:center;
+    background:linear-gradient(135deg,#0e0e12,#1a1320);position:relative;overflow:hidden;}
+  .glory::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg,var(--peri),var(--pink));}
+  .glory h2{margin:6px 0;font-size:28px;font-weight:900;letter-spacing:2px;
+    background:linear-gradient(90deg,var(--peri),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .glory p{margin:5px 0;font-weight:600;color:#c8c8d6;}
+  .glory .stamp{margin-top:14px;font-size:16px;font-weight:800;color:#fff;letter-spacing:1px;}
+  .foot{text-align:center;color:#55555f;font-size:11px;margin-top:18px;letter-spacing:.5px;}
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<h1>⚡ AMIR + ALEN — CALISTHENICS HYPER BEAST SYSTEM v1</h1>
+  <div class="hero">
+    <span class="crown">👑</span>
+    <h1>HYPER BEAST SYSTEM</h1>
+    <p class="sub">Calisthenics · Strength · Skill · Glory · v1</p>
+    <div class="names">
+      <span class="chip a">💪 AMIR</span>
+      <span class="chip b">⚡ ALEN</span>
+    </div>
+  </div>
 
-<h2>🎯 The Goal — Hybrid Beast Physique</h2>
-<table>
-<tr><th>Build For</th><th>Skill Targets</th></tr>
-<tr><td>Bigger chest</td><td>Muscle ups</td></tr>
-<tr><td>Wider shoulders</td><td>Handstands</td></tr>
-<tr><td>Bigger lats</td><td>Planche progression</td></tr>
-<tr><td>Stronger pull chain</td><td>Bouldering athlete build</td></tr>
-</table>
+  <div class="coach">
+    <h3>🎙️ Coach's Note — Prodigy Desk</h3>
+    <p>Listen up, kings. 👑 This is the blueprint — a <b>battle plan</b>, not a wishlist.
+    Every rep is a brick in the temple. We don't chase pain, we chase <b>mastery</b>.
+    Amir — your throne is built on clean pulls and a rebuilt left side. 💙
+    Alen — yours on straight-arm strength and controlled fire. 🔥</p>
+    <p><b>Consistency &gt; hero sessions. Train hard. Recover hard. Become dangerous.</b></p>
+  </div>
 
-<h2>📜 Master Rules</h2>
-<table>
-<tr><th>Rule</th><th>Setting</th></tr>
-<tr><td>Intensity</td><td>7–8 / 10 most sessions (NOT 9–10 death sessions)</td></tr>
-<tr><td>Warmup rest</td><td>30–45 sec</td></tr>
-<tr><td>Normal rest</td><td>60–90 sec</td></tr>
-<tr><td>Heavy / skill rest</td><td>2–3 min</td></tr>
-<tr><td>Muscle up rule</td><td>NEVER kill yourself before MUs — skill stays fresh</td></tr>
-<tr><td>AMIR pull</td><td>Shoulders DOWN → elbows to pockets</td></tr>
-<tr><td>ALEN pull</td><td>Explosive but controlled</td></tr>
-</table>
+  <h2 class="sec">🎯 The Mission — Hybrid Beast Physique</h2>
+  <table>
+    <tr><th>🏗️ Build For</th><th>🤸 Skill Targets</th></tr>
+    <tr><td class="ex">💪 Bigger chest</td><td class="ex">🆙 Muscle ups</td></tr>
+    <tr><td class="ex">🦅 Wider shoulders</td><td class="ex">🤚 Handstands</td></tr>
+    <tr><td class="ex">🦋 Bigger lats</td><td class="ex">✈️ Planche progression</td></tr>
+    <tr><td class="ex">⛓️ Stronger pull chain</td><td class="ex">🧗 Bouldering athlete build</td></tr>
+  </table>
 
-<h2>🗓️ Week at a Glance</h2>
-<table>
-<tr><th>Day</th><th>Focus</th></tr>
-<tr><td>MON</td><td>Pull + Lat Rebuild</td></tr>
-<tr><td>TUE</td><td>Push + Handstand + Planche</td></tr>
-<tr><td>WED</td><td>Recovery + Light Skill</td></tr>
-<tr><td>THU</td><td>Muscle Up Engine</td></tr>
-<tr><td>FRI</td><td>Hyper Beast — Together Session</td></tr>
-<tr><td>SAT</td><td>Bouldering + Skill Day</td></tr>
-<tr><td>SUN</td><td>Full Rest</td></tr>
-</table>
+  <h2 class="sec">📜 Master Rules</h2>
+  <table>
+    <tr><th>⚖️ Rule</th><th>🎚️ Setting</th></tr>
+    <tr><td class="ex">🔥 Intensity</td><td>7–8 / 10 most sessions <b>(NOT 9–10 death sessions)</b></td></tr>
+    <tr><td class="ex">⏱️ Warmup rest</td><td>30–45 sec</td></tr>
+    <tr><td class="ex">⏱️ Normal rest</td><td>60–90 sec</td></tr>
+    <tr><td class="ex">⏳ Heavy / skill rest</td><td>2–3 min</td></tr>
+    <tr><td class="ex">🆙 Muscle up rule</td><td>NEVER kill yourself before MUs — skill stays fresh</td></tr>
+    <tr><td class="ex">💙 AMIR pull</td><td>Shoulders DOWN → elbows to pockets</td></tr>
+    <tr><td class="ex">💗 ALEN pull</td><td>Explosive but controlled</td></tr>
+  </table>
 
-<h2>🔵 Monday — Pull + Lat Rebuild</h2>
-<p class="sub">Pull strength · Lat activation · Muscle up foundation · Amir left-side rebuild</p>
+  <h2 class="sec">🗓️ The Week of Kings</h2>
+  <table>
+    <tr><th>Day</th><th>👑 Focus</th></tr>
+    <tr><td class="ex">🔵 MON</td><td>Pull + Lat Rebuild</td></tr>
+    <tr><td class="ex">🟣 TUE</td><td>Push + Handstand + Planche</td></tr>
+    <tr><td class="ex">🟢 WED</td><td>Recovery + Light Skill</td></tr>
+    <tr><td class="ex">🩷 THU</td><td>Muscle Up Engine</td></tr>
+    <tr><td class="ex">💖 FRI</td><td>Hyper Beast — Together Session</td></tr>
+    <tr><td class="ex">🧗 SAT</td><td>Bouldering + Skill Day</td></tr>
+    <tr><td class="ex">😴 SUN</td><td>Full Rest — Recover the Crown</td></tr>
+  </table>
 
-<h3>Warmup + Activation</h3>
-<table>
-<tr><th>Exercise</th><th>Sets / Reps</th><th>Rest</th><th>Targets</th></tr>
-<tr><td>Shoulder Rolls</td><td>20 fwd / 20 back</td><td>—</td><td>Shoulders, traps, cuff</td></tr>
-<tr><td>Arm Circles</td><td>20 small / 20 large</td><td>—</td><td>Shoulders</td></tr>
-<tr><td>Wrist Circles</td><td>30 sec each way</td><td>—</td><td>Wrists (pull / MU prep)</td></tr>
-<tr><td>Scap Pullups</td><td>3 × 8</td><td>45 sec</td><td>Lats, scap, lower traps</td></tr>
-<tr><td>Active Hang</td><td>2 × 20 sec</td><td>45 sec</td><td>Grip, decompression</td></tr>
-</table>
-<div class="cue"><b>Scap pullup cue:</b> Dead hang → LOCK elbows → NO pullup → pull shoulders DOWN (small movement). Think "shoulders → back pockets." ✅ under armpits / side-back &nbsp; ❌ NOT in neck.</div>
+  <!-- MONDAY -->
+  <div class="day d-mon">
+    <div class="day-head"><h3>🔵 Monday — Pull + Lat Rebuild 🦋</h3>
+      <span class="tag">Pull strength · Lat activation · MU foundation · Amir left-side rebuild</span></div>
+    <div class="day-body">
+      <h4>🔥 Warmup + Activation</h4>
+      <table>
+        <tr><th>Exercise</th><th>Sets / Reps</th><th>Rest</th><th>Targets</th></tr>
+        <tr><td class="ex">Shoulder Rolls</td><td>20 fwd / 20 back</td><td>—</td><td>Shoulders, traps, cuff</td></tr>
+        <tr><td class="ex">Arm Circles</td><td>20 small / 20 large</td><td>—</td><td>Shoulders</td></tr>
+        <tr><td class="ex">Wrist Circles</td><td>30 sec each way</td><td>—</td><td>Wrists (pull / MU prep)</td></tr>
+        <tr><td class="ex">Scap Pullups</td><td>3 × 8</td><td>45 sec</td><td>Lats, scap, lower traps</td></tr>
+        <tr><td class="ex">Active Hang</td><td>2 × 20 sec</td><td>45 sec</td><td>Grip, decompression</td></tr>
+      </table>
+      <div class="cue"><b>Scap pullup cue:</b> Dead hang → LOCK elbows → NO pullup → shoulders DOWN. "Shoulders → back pockets." ✅ under armpits / side-back &nbsp; ❌ NOT in neck.</div>
 
-<h3>Main Pull Block</h3>
-<table>
-<tr><th>Exercise</th><th>AMIR</th><th>ALEN</th><th>Rest</th></tr>
-<tr><td>Pullups (strict)</td><td>4 / 3 / 3 / 2 / 1</td><td>5 / 4 / 3 / 3 / 2</td><td>2 min</td></tr>
-<tr><td>Archer Pullups</td><td>2 × 2–4 (LEFT priority)</td><td>2 × 3–5 each side</td><td>90 sec</td></tr>
-<tr><td>Australian Rows</td><td>2 × 10–12 slow</td><td>2 × 12–15</td><td>60 sec</td></tr>
-<tr><td>Chest-To-Bar Intent</td><td>2 × 2</td><td>2 × 3–5</td><td>—</td></tr>
-<tr><td>Hanging Leg Raises</td><td>3 × 8–10</td><td>3 × 12–15</td><td>60 sec</td></tr>
-</table>
-<div class="cue"><b>Pull cue:</b> Dead hang → shoulders DOWN first → chest proud → elbows to pockets. AMIR: STRICT, no ugly reps, leave fuel for MUs. ALEN: explosive + controlled, not maxing. C2B = pull HIGH, don't grind.</div>
+      <h4>🏋️ Main Pull Block</h4>
+      <table>
+        <tr><th>Exercise</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th><th>Rest</th></tr>
+        <tr><td class="ex">Pullups (strict)</td><td class="amir">4 / 3 / 3 / 2 / 1</td><td class="alen">5 / 4 / 3 / 3 / 2</td><td>2 min</td></tr>
+        <tr><td class="ex">Archer Pullups</td><td class="amir">2 × 2–4 (LEFT)</td><td class="alen">2 × 3–5 each</td><td>90 sec</td></tr>
+        <tr><td class="ex">Australian Rows</td><td class="amir">2 × 10–12 slow</td><td class="alen">2 × 12–15</td><td>60 sec</td></tr>
+        <tr><td class="ex">Chest-To-Bar Intent</td><td class="amir">2 × 2</td><td class="alen">2 × 3–5</td><td>—</td></tr>
+        <tr><td class="ex">Hanging Leg Raises</td><td class="amir">3 × 8–10</td><td class="alen">3 × 12–15</td><td>60 sec</td></tr>
+      </table>
+      <div class="cue"><b>Pull cue:</b> Shoulders DOWN first → chest proud → elbows to pockets. AMIR: STRICT, leave fuel for MUs. ALEN: explosive + controlled, not maxing.</div>
 
-<h3>🏅 Monday Medals</h3>
-<table>
-<tr><th>Medal</th><th>AMIR</th><th>ALEN</th></tr>
-<tr><td>🥉 Bronze</td><td>4/3/3/2/1 clean</td><td>5/4/3/3/2 clean</td></tr>
-<tr><td>🥈 Silver</td><td>Feel actual lats</td><td>Explosive reps</td></tr>
-<tr><td>🥇 Gold</td><td>Cleaner pull mechanics</td><td>Higher chest pull</td></tr>
-<tr><td>💎 Diamond</td><td>Stronger LEFT-side activation</td><td>Pull dominance + planche freshness</td></tr>
-</table>
+      <h4>🏆 Monday Medals</h4>
+      <table class="medal">
+        <tr><th>Medal</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+        <tr><td>🥉 Bronze</td><td class="amir">4/3/3/2/1 clean</td><td class="alen">5/4/3/3/2 clean</td></tr>
+        <tr><td>🥈 Silver</td><td class="amir">Feel actual lats</td><td class="alen">Explosive reps</td></tr>
+        <tr><td>🥇 Gold</td><td class="amir">Cleaner pull mechanics</td><td class="alen">Higher chest pull</td></tr>
+        <tr><td>💎 Diamond</td><td class="amir">Stronger LEFT-side activation</td><td class="alen">Pull dominance + planche fresh</td></tr>
+      </table>
+    </div>
+  </div>
 
-<h2>🟠 Tuesday — Push + Handstand + Planche</h2>
-<p class="sub">Push strength · Handstand control · Planche progression</p>
+  <!-- TUESDAY -->
+  <div class="day d-tue">
+    <div class="day-head"><h3>🟣 Tuesday — Push + Handstand + Planche 🤚</h3>
+      <span class="tag">Push strength · Handstand control · Planche progression</span></div>
+    <div class="day-body">
+      <h4>🔥 Warmup</h4>
+      <table>
+        <tr><th>Exercise</th><th>Sets / Reps</th><th>Rest</th><th>Targets</th></tr>
+        <tr><td class="ex">Shoulder Rolls</td><td>20 / 20</td><td>—</td><td>Shoulders</td></tr>
+        <tr><td class="ex">Wrist Prep</td><td>2 min</td><td>—</td><td>Wrists</td></tr>
+        <tr><td class="ex">Scap Pushups</td><td>3 × 10</td><td>45 sec</td><td>Serratus, scap, HS base</td></tr>
+      </table>
+      <div class="cue"><b>Scap pushup cue:</b> LOCK elbows → chest sinks slightly → push the floor away.</div>
 
-<h3>Warmup</h3>
-<table>
-<tr><th>Exercise</th><th>Sets / Reps</th><th>Rest</th><th>Targets</th></tr>
-<tr><td>Shoulder Rolls</td><td>20 / 20</td><td>—</td><td>Shoulders</td></tr>
-<tr><td>Wrist Prep</td><td>2 min</td><td>—</td><td>Wrists</td></tr>
-<tr><td>Scap Pushups</td><td>3 × 10</td><td>45 sec</td><td>Serratus, scap, HS base</td></tr>
-</table>
-<div class="cue"><b>Scap pushup cue:</b> LOCK elbows → chest sinks slightly → push the floor away.</div>
+      <h4>🏋️ Main Push Block</h4>
+      <table>
+        <tr><th>Exercise</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th><th>Rest</th></tr>
+        <tr><td class="ex">Dips</td><td class="amir">4 × 10 (quality)</td><td class="alen">4 × 12–15</td><td>90 sec</td></tr>
+        <tr><td class="ex">Pushups</td><td class="amir">3 × 12–20</td><td class="alen">3 × 20–30</td><td>60 sec</td></tr>
+        <tr><td class="ex">Pike Pushups</td><td class="amir">3 × 6–10</td><td class="alen">3 × 8–12</td><td>90 sec</td></tr>
+      </table>
 
-<h3>Main Push Block</h3>
-<table>
-<tr><th>Exercise</th><th>AMIR</th><th>ALEN</th><th>Rest</th></tr>
-<tr><td>Dips</td><td>4 × 10 (quality)</td><td>4 × 12–15 controlled</td><td>90 sec</td></tr>
-<tr><td>Pushups</td><td>3 × 12–20</td><td>3 × 20–30</td><td>60 sec</td></tr>
-<tr><td>Pike Pushups</td><td>3 × 6–10</td><td>3 × 8–12</td><td>90 sec</td></tr>
-</table>
+      <h4>🤸 Handstand Block</h4>
+      <table>
+        <tr><th>Work</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+        <tr><td class="ex">Wall HS Hold</td><td class="amir">5 × 20–30 sec</td><td>—</td></tr>
+        <tr><td class="ex">Wall Shoulder Taps</td><td class="amir">3 × 4–8</td><td>—</td></tr>
+        <tr><td class="ex">Wall HSPU</td><td>—</td><td class="alen">3 × 3–6 (stop before ache)</td></tr>
+        <tr><td class="ex">Freestanding</td><td class="amir">5 min attempts</td><td class="alen">5–10 min practice</td></tr>
+      </table>
+      <div class="cue">🎯 Goal: <b>CONTROL</b> — not chaos kicking.</div>
 
-<h3>Handstand Block</h3>
-<table>
-<tr><th>Work</th><th>AMIR</th><th>ALEN</th></tr>
-<tr><td>Wall HS Hold</td><td>5 × 20–30 sec</td><td>—</td></tr>
-<tr><td>Wall Shoulder Taps</td><td>3 × 4–8</td><td>—</td></tr>
-<tr><td>Wall HSPU</td><td>—</td><td>3 × 3–6 (stop before ache)</td></tr>
-<tr><td>Freestanding</td><td>5 min attempts</td><td>5–10 min practice</td></tr>
-</table>
-<div class="cue">Goal: CONTROL — not chaos kicking.</div>
+      <h4>✈️ Planche Block — ALEN</h4>
+      <table>
+        <tr><th>Exercise</th><th>Sets / Reps</th><th>Rest</th></tr>
+        <tr><td class="ex">Planche Leans</td><td>5 × 20–30 sec</td><td>60 sec</td></tr>
+        <tr><td class="ex">Tuck Planche Pushups</td><td>4 × 2–4</td><td>—</td></tr>
+        <tr><td class="ex">Tuck Planche Holds</td><td>5 attempts</td><td>—</td></tr>
+      </table>
 
-<h3>Planche Block — ALEN</h3>
-<table>
-<tr><th>Exercise</th><th>Sets / Reps</th><th>Rest</th></tr>
-<tr><td>Planche Leans</td><td>5 × 20–30 sec</td><td>60 sec</td></tr>
-<tr><td>Tuck Planche Pushups</td><td>4 × 2–4</td><td>—</td></tr>
-<tr><td>Tuck Planche Holds</td><td>5 attempts</td><td>—</td></tr>
-</table>
+      <h4>🏆 Tuesday Medals</h4>
+      <table class="medal">
+        <tr><th>Medal</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+        <tr><td>🥉 Bronze</td><td class="amir">Complete wall work</td><td class="alen">Complete planche work</td></tr>
+        <tr><td>🥈 Silver</td><td class="amir">5 sec clean balance</td><td class="alen">4 tuck planche pushups</td></tr>
+        <tr><td>🥇 Gold</td><td class="amir">Cleaner body control</td><td class="alen">Longer holds</td></tr>
+        <tr><td>💎 Diamond</td><td class="amir">10 sec controlled HS</td><td class="alen">Stronger tuck + HSPU quality</td></tr>
+      </table>
+    </div>
+  </div>
 
-<h3>🏅 Tuesday Medals</h3>
-<table>
-<tr><th>Medal</th><th>AMIR</th><th>ALEN</th></tr>
-<tr><td>🥉 Bronze</td><td>Complete wall work</td><td>Complete planche work</td></tr>
-<tr><td>🥈 Silver</td><td>5 sec clean balance</td><td>4 tuck planche pushups</td></tr>
-<tr><td>🥇 Gold</td><td>Cleaner body control</td><td>Longer holds</td></tr>
-<tr><td>💎 Diamond</td><td>10 sec controlled HS</td><td>Stronger tuck + HSPU quality</td></tr>
-</table>
+  <!-- WEDNESDAY -->
+  <div class="day d-wed">
+    <div class="day-head"><h3>🟢 Wednesday — Recovery + Light Skill 🌿</h3>
+      <span class="tag">NO ego · NO annihilation · Restore the engine</span></div>
+    <div class="day-body">
+      <table>
+        <tr><th>Item</th><th>Dose</th></tr>
+        <tr><td class="ex">🧘 Mobility</td><td>10–15 min</td></tr>
+        <tr><td class="ex">🪢 Dead Hang</td><td>2 × 20 sec</td></tr>
+        <tr><td class="ex">💗 Chest Stretch</td><td>30 sec each</td></tr>
+        <tr><td class="ex">🦋 Lat Stretch</td><td>30 sec</td></tr>
+        <tr><td class="ex">🤸 Light Handstand (opt.)</td><td>5 min</td></tr>
+        <tr><td class="ex">🚶 Walk</td><td>15–30 min</td></tr>
+        <tr><td class="ex">🍗 Food priority</td><td>Protein · Hydration · Recovery</td></tr>
+      </table>
+    </div>
+  </div>
 
-<h2>🟢 Wednesday — Recovery + Light Skill</h2>
-<p class="sub">NO ego. NO annihilation.</p>
-<table>
-<tr><th>Item</th><th>Dose</th></tr>
-<tr><td>Mobility</td><td>10–15 min</td></tr>
-<tr><td>Dead Hang</td><td>2 × 20 sec</td></tr>
-<tr><td>Chest Stretch</td><td>30 sec each</td></tr>
-<tr><td>Lat Stretch</td><td>30 sec</td></tr>
-<tr><td>Light Handstand (optional)</td><td>5 min</td></tr>
-<tr><td>Walk</td><td>15–30 min</td></tr>
-<tr><td>Food priority</td><td>Protein · Hydration · Recovery</td></tr>
-</table>
+  <!-- THURSDAY -->
+  <div class="day d-thu">
+    <div class="day-head"><h3>🩷 Thursday — Muscle Up Engine 🆙</h3>
+      <span class="tag">Fresh skill · Explosive pull · NOT exhaustion</span></div>
+    <div class="day-body">
+      <h4>🔥 Warmup</h4>
+      <table>
+        <tr><th>Exercise</th><th>Sets / Reps</th></tr>
+        <tr><td class="ex">Scap Pullups</td><td>2 × 8</td></tr>
+        <tr><td class="ex">Active Hang</td><td>2 × 15 sec</td></tr>
+        <tr><td class="ex">Straight Bar Support Hold</td><td>2 × 15 sec</td></tr>
+      </table>
 
-<h2>🔴 Thursday — Muscle Up Engine</h2>
-<p class="sub">Fresh skill · Explosive pull · NOT exhaustion</p>
+      <h4>👑 Muscle Up Block — FIRST (fresh!)</h4>
+      <table>
+        <tr><th>Block</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th><th>Rest</th></tr>
+        <tr><td class="ex">Muscle Ups</td><td class="amir">3–5 attempts MAX</td><td class="alen">4–6 attempts</td><td>2–3 min</td></tr>
+        <tr><td class="ex">Explosive Pullups</td><td class="amir">2 × 2–3</td><td class="alen">2 × 4–5</td><td>2 min</td></tr>
+        <tr><td class="ex">Straight Bar Dips</td><td class="amir">3 × 5–8</td><td class="alen">3 × 8–12</td><td>—</td></tr>
+        <tr><td class="ex">Hollow Hold</td><td class="amir">3 × 20–30 sec</td><td class="alen">3 × 30–45 sec</td><td>—</td></tr>
+      </table>
+      <div class="cue">💙 AMIR goal: <b>cleaner, less kip.</b> &nbsp; 💗 ALEN goal: <b>sharp, explosive.</b></div>
+    </div>
+  </div>
 
-<h3>Warmup</h3>
-<table>
-<tr><th>Exercise</th><th>Sets / Reps</th></tr>
-<tr><td>Scap Pullups</td><td>2 × 8</td></tr>
-<tr><td>Active Hang</td><td>2 × 15 sec</td></tr>
-<tr><td>Straight Bar Support Hold</td><td>2 × 15 sec</td></tr>
-</table>
+  <!-- FRIDAY -->
+  <div class="day d-fri">
+    <div class="day-head"><h3>💖 Friday — Hyper Beast (Together) ⚡</h3>
+      <span class="tag">Train together · Strength · Fun · Explosive · 7.5–8/10</span></div>
+    <div class="day-body">
+      <h4>🔥 1. Warmup</h4>
+      <table>
+        <tr><th>Exercise</th><th>Reps</th></tr>
+        <tr><td class="ex">Shoulder Rolls</td><td>20 fwd / 20 back</td></tr>
+        <tr><td class="ex">Arm Circles</td><td>20 small / 20 large</td></tr>
+        <tr><td class="ex">Wrist Prep</td><td>1–2 min</td></tr>
+        <tr><td class="ex">Scap Pullups</td><td>2 × 8</td></tr>
+        <tr><td class="ex">Scap Pushups</td><td>2 × 10</td></tr>
+      </table>
 
-<h3>Muscle Up Block — FIRST (fresh!)</h3>
-<table>
-<tr><th>Block</th><th>AMIR</th><th>ALEN</th><th>Rest</th></tr>
-<tr><td>Muscle Ups</td><td>3–5 attempts MAX</td><td>4–6 attempts</td><td>2–3 min</td></tr>
-<tr><td>Explosive Pullups</td><td>2 × 2–3</td><td>2 × 4–5</td><td>2 min</td></tr>
-<tr><td>Straight Bar Dips</td><td>3 × 5–8</td><td>3 × 8–12</td><td>—</td></tr>
-<tr><td>Hollow Hold</td><td>3 × 20–30 sec</td><td>3 × 30–45 sec</td><td>—</td></tr>
-</table>
-<div class="cue">AMIR MU goal: cleaner, less kip. &nbsp; ALEN MU goal: sharp, explosive.</div>
+      <h4>💥 2. Power Block</h4>
+      <table>
+        <tr><th>Exercise</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th><th>Rest</th></tr>
+        <tr><td class="ex">Muscle Ups (fresh)</td><td class="amir">3 attempts</td><td class="alen">4 attempts</td><td>2–3 min</td></tr>
+        <tr><td class="ex">Explosive Pullups</td><td class="amir">2 × 2–3</td><td class="alen">2 × 4–6</td><td>—</td></tr>
+        <tr><td class="ex">Dips</td><td class="amir">3 × 8–10</td><td class="alen">3 × 12–15</td><td>—</td></tr>
+      </table>
 
-<h2>🟣 Friday — Hyper Beast (Together)</h2>
-<p class="sub">AMIR + ALEN train together · Strength · Fun · Explosive · Controlled volume · Intensity 7.5–8/10</p>
+      <h4>🫸 3. Push Block</h4>
+      <table>
+        <tr><th>Exercise</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+        <tr><td class="ex">Pushups</td><td class="amir">2 × 15–20</td><td class="alen">2 × 20–30</td></tr>
+        <tr><td class="ex">Pike Pushups</td><td class="amir">2 × 6–10</td><td class="alen">2 × 8–12</td></tr>
+      </table>
 
-<h3>1. Warmup</h3>
-<table>
-<tr><th>Exercise</th><th>Reps</th></tr>
-<tr><td>Shoulder Rolls</td><td>20 fwd / 20 back</td></tr>
-<tr><td>Arm Circles</td><td>20 small / 20 large</td></tr>
-<tr><td>Wrist Prep</td><td>1–2 min</td></tr>
-<tr><td>Scap Pullups</td><td>2 × 8</td></tr>
-<tr><td>Scap Pushups</td><td>2 × 10</td></tr>
-</table>
+      <h4>🤸 4. Handstand Block</h4>
+      <table>
+        <tr><th>Work</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+        <tr><td class="ex">Wall Holds</td><td class="amir">3 × 20–30 sec</td><td>—</td></tr>
+        <tr><td class="ex">Freestanding</td><td class="amir">5 min</td><td class="alen">freestanding work</td></tr>
+        <tr><td class="ex">Wall HSPU</td><td>—</td><td class="alen">2 × 3–5</td></tr>
+      </table>
 
-<h3>2. Power Block</h3>
-<table>
-<tr><th>Exercise</th><th>AMIR</th><th>ALEN</th><th>Rest</th></tr>
-<tr><td>Muscle Ups (fresh)</td><td>3 attempts</td><td>4 attempts</td><td>2–3 min</td></tr>
-<tr><td>Explosive Pullups</td><td>2 × 2–3</td><td>2 × 4–6</td><td>—</td></tr>
-<tr><td>Dips</td><td>3 × 8–10</td><td>3 × 12–15</td><td>—</td></tr>
-</table>
+      <h4>🎯 5. Core Block</h4>
+      <table>
+        <tr><th>Exercise</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+        <tr><td class="ex">Hanging Leg Raises</td><td class="amir">2 × 8–10</td><td class="alen">2 × 12–15</td></tr>
+        <tr><td class="ex">Hollow Hold</td><td class="amir">2 × 20 sec</td><td class="alen">2 × 30 sec</td></tr>
+      </table>
+      <div class="cue">✅ DONE. Save energy — Saturday exists.</div>
 
-<h3>3. Push Block</h3>
-<table>
-<tr><th>Exercise</th><th>AMIR</th><th>ALEN</th></tr>
-<tr><td>Pushups</td><td>2 × 15–20</td><td>2 × 20–30</td></tr>
-<tr><td>Pike Pushups</td><td>2 × 6–10</td><td>2 × 8–12</td></tr>
-</table>
+      <h4>🏆 Friday Medals</h4>
+      <table class="medal">
+        <tr><th>Medal</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+        <tr><td>🥉 Bronze</td><td class="amir">Complete session</td><td class="alen">Complete clean</td></tr>
+        <tr><td>🥈 Silver</td><td class="amir">Cleaner MU attempt</td><td class="alen">Explosive work sharp</td></tr>
+        <tr><td>🥇 Gold</td><td class="amir">Stronger pull feeling</td><td class="alen">Planche strength unaffected</td></tr>
+        <tr><td>💎 Diamond</td><td class="amir">MU cleaner + better HS</td><td class="alen">Clapping MU stronger</td></tr>
+      </table>
+    </div>
+  </div>
 
-<h3>4. Handstand Block</h3>
-<table>
-<tr><th>Work</th><th>AMIR</th><th>ALEN</th></tr>
-<tr><td>Wall Holds</td><td>3 × 20–30 sec</td><td>—</td></tr>
-<tr><td>Freestanding</td><td>5 min</td><td>freestanding work</td></tr>
-<tr><td>Wall HSPU</td><td>—</td><td>2 × 3–5</td></tr>
-</table>
+  <!-- SATURDAY -->
+  <div class="day d-sat">
+    <div class="day-head"><h3>🧗 Saturday — Bouldering + Skill Day 🪨</h3>
+      <span class="tag">Grip · Body tension · Pull chain · Coordination · FUN · 60–120 min</span></div>
+    <div class="day-body">
+      <h4>🔥 1. Warmup</h4>
+      <table>
+        <tr><th>Exercise</th><th>Dose</th></tr>
+        <tr><td class="ex">Wrist Prep</td><td>2 min</td></tr>
+        <tr><td class="ex">Dead Hang</td><td>2 × 20 sec</td></tr>
+        <tr><td class="ex">Scap Pullups</td><td>2 × 8</td></tr>
+        <tr><td class="ex">Easy Climbs</td><td>10 min</td></tr>
+      </table>
 
-<h3>5. Core Block</h3>
-<table>
-<tr><th>Exercise</th><th>AMIR</th><th>ALEN</th></tr>
-<tr><td>Hanging Leg Raises</td><td>2 × 8–10</td><td>2 × 12–15</td></tr>
-<tr><td>Hollow Hold</td><td>2 × 20 sec</td><td>2 × 30 sec</td></tr>
-</table>
-<div class="cue">DONE. Save energy — Saturday exists.</div>
+      <h4>🪨 2. Bouldering Session</h4>
+      <table>
+        <tr><th>Climber</th><th>Focus</th></tr>
+        <tr><td class="amir">💙 AMIR</td><td>DON'T shoulder-curl everything. Use feet, body tension, chest closer to wall, shoulders DOWN, elbows → pockets. <b>Goal: actually FEEL lats.</b></td></tr>
+        <tr><td class="alen">💗 ALEN</td><td>Overhang, lockoffs, controlled power. <b>Goal: athletic climbing.</b></td></tr>
+      </table>
 
-<h3>🏅 Friday Medals</h3>
-<table>
-<tr><th>Medal</th><th>AMIR</th><th>ALEN</th></tr>
-<tr><td>🥉 Bronze</td><td>Complete session</td><td>Complete clean</td></tr>
-<tr><td>🥈 Silver</td><td>Cleaner MU attempt</td><td>Explosive work sharp</td></tr>
-<tr><td>🥇 Gold</td><td>Stronger pull feeling</td><td>Planche strength unaffected</td></tr>
-<tr><td>💎 Diamond</td><td>MU cleaner + better HS control</td><td>Clapping MU feels stronger</td></tr>
-</table>
+      <h4>🤸 3. Skill Block (after bouldering)</h4>
+      <table>
+        <tr><th>Skill</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+        <tr><td class="ex">Handstand</td><td class="amir">5–10 min practice</td><td>—</td></tr>
+        <tr><td class="ex">Muscle Up Technique</td><td class="amir">2–3 clean attempts</td><td>—</td></tr>
+        <tr><td class="ex">Planche (light)</td><td>—</td><td class="alen">light work</td></tr>
+        <tr><td class="ex">Tuck Holds</td><td>—</td><td class="alen">3 attempts</td></tr>
+        <tr><td class="ex">Wall HSPU (optional)</td><td>—</td><td class="alen">2 × 3</td></tr>
+      </table>
 
-<h2>🟤 Saturday — Bouldering + Skill Day</h2>
-<p class="sub">Grip · Body tension · Pull chain · Coordination · FUN · 60–120 min</p>
+      <h4>🏆 Saturday Medals</h4>
+      <table class="medal">
+        <tr><th>Medal</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+        <tr><td>🥉 Bronze</td><td class="amir">Complete climbing</td><td class="alen">Strong climbing session</td></tr>
+        <tr><td>🥈 Silver</td><td class="amir">Feel actual lats climbing</td><td class="alen">Good lockoffs</td></tr>
+        <tr><td>🥇 Gold</td><td class="amir">Controlled body tension</td><td class="alen">Planche still strong</td></tr>
+        <tr><td>💎 Diamond</td><td class="amir">Bouldering carries to pullups</td><td class="alen">Better precision + power</td></tr>
+      </table>
+    </div>
+  </div>
 
-<h3>1. Warmup</h3>
-<table>
-<tr><th>Exercise</th><th>Dose</th></tr>
-<tr><td>Wrist Prep</td><td>2 min</td></tr>
-<tr><td>Dead Hang</td><td>2 × 20 sec</td></tr>
-<tr><td>Scap Pullups</td><td>2 × 8</td></tr>
-<tr><td>Easy Climbs</td><td>10 min</td></tr>
-</table>
+  <!-- FOOD AMIR -->
+  <h2 class="sec">🍽️ Fuel System — 💙 AMIR</h2>
+  <div class="cue">🎯 Protein target: <b>140–180 g / day</b> · Eat protein <b>early</b>. Fuel the throne.</div>
+  <table>
+    <tr><th>🍳 Breakfast</th><th>Meal</th></tr>
+    <tr><td class="ex">Option 1</td><td>🥣 Oats · 🍌 Banana · 🥛 Greek yoghurt · 🥛 Milk</td></tr>
+    <tr><td class="ex">Option 2</td><td>🍳 Eggs · 🍞 Toast · 🍎 Fruit</td></tr>
+    <tr><td class="ex">Option 3</td><td>🥤 Protein shake · 🥛 Greek yoghurt</td></tr>
+  </table>
+  <table>
+    <tr><th>🍗 Lunch / Dinner (rotate)</th><th>Note</th></tr>
+    <tr><td class="ex">🍗 Chicken + 🍚 Rice</td><td>Excellent default</td></tr>
+    <tr><td class="ex">🥩 Steak + 🥔 Potatoes</td><td>Excellent</td></tr>
+    <tr><td class="ex">🔥 Charcoal Chicken</td><td>✅ YES</td></tr>
+    <tr><td class="ex">🍢 Adana</td><td>✅ YES</td></tr>
+    <tr><td class="ex">🌯 Schnitzel Wrap Upgrade</td><td>Chicken · wrap · 🧀 Jarlsberg · 🍅 tomato · 🥒 cucumber · 🥬 lettuce · 🥑 avocado (opt)</td></tr>
+    <tr><td class="ex">🥪 Sandwiches</td><td>Allowed — upgrade them: 🦃 turkey, 🧀 cheese, protein-focused</td></tr>
+  </table>
+  <div class="cue">🥪 <b>Snacks:</b> 🥛 Greek yoghurt · 🍓 Fruit · 🥚 Eggs · 🥛 Protein milk · 🦃 Turkey sandwich</div>
 
-<h3>2. Bouldering Session</h3>
-<table>
-<tr><th>Climber</th><th>Focus</th></tr>
-<tr><td>AMIR</td><td>DON'T shoulder-curl everything. Use feet, body tension, chest closer to wall, shoulders DOWN, elbows → pockets. <b>Goal: actually FEEL lats.</b></td></tr>
-<tr><td>ALEN</td><td>Overhang, lockoffs, controlled power. <b>Goal: athletic climbing.</b></td></tr>
-</table>
+  <!-- FOOD ALEN -->
+  <h2 class="sec">🍽️ Fuel System — 💗 ALEN</h2>
+  <div class="cue">🎯 Protein upgrade WITHOUT misery · Rule: <b>Protein first 🍗 — Nutella later 🍫</b></div>
+  <table>
+    <tr><th>When</th><th>Eat</th></tr>
+    <tr><td class="ex">🍳 Breakfast (if any)</td><td>🍳 Eggs · 🍞 Toast · 🥛 Greek yoghurt · 🍌 Banana</td></tr>
+    <tr><td class="ex">🕒 Random snacker</td><td>Keep it realistic — don't overthink it</td></tr>
+    <tr><td class="ex">🔁 Better swaps</td><td>🍗 Nuggets sometimes fine — BUT add real protein meals</td></tr>
+    <tr><td class="ex">💪 Core meals</td><td>🔥 Charcoal chicken · 🥩 Steak · 🍢 Adana · 🍚 Rice bowls · 🍳 Eggs · 🥪 Sandwiches</td></tr>
+  </table>
 
-<h3>3. Skill Block (after bouldering)</h3>
-<table>
-<tr><th>Skill</th><th>AMIR</th><th>ALEN</th></tr>
-<tr><td>Handstand</td><td>5–10 min practice</td><td>—</td></tr>
-<tr><td>Muscle Up Technique</td><td>2–3 clean attempts max</td><td>—</td></tr>
-<tr><td>Planche (light)</td><td>—</td><td>light work</td></tr>
-<tr><td>Tuck Holds</td><td>—</td><td>3 attempts</td></tr>
-<tr><td>Wall HSPU (optional)</td><td>—</td><td>2 × 3</td></tr>
-</table>
+  <!-- RECOVERY -->
+  <h2 class="sec">🛌 Recovery System</h2>
+  <table>
+    <tr><th>Person</th><th>Profile</th><th>Priority</th></tr>
+    <tr><td class="amir">💙 AMIR</td><td>🌙 Night trainer</td><td>💧 Hydration · 🍗 post-WO protein · 😴 sleep (post-WO: protein + carbs + water)</td></tr>
+    <tr><td class="alen">💗 ALEN</td><td>🎒 School athlete</td><td>🍽️ Food after school · 💧 hydration · 🛌 recovery</td></tr>
+  </table>
+  <table>
+    <tr><th>👑 Both — Metric</th><th>Target</th></tr>
+    <tr><td class="ex">😴 Rest days</td><td>Min. 1 proper recovery / week</td></tr>
+    <tr><td class="ex">🛏️ Sleep</td><td>7–9 hrs</td></tr>
+    <tr><td class="ex">💧 Hydration</td><td>2–3 L minimum</td></tr>
+    <tr><td class="ex">⚠️ Shoulders wrecked</td><td>Reduce volume — DON'T ego through</td></tr>
+  </table>
 
-<h3>🏅 Saturday Medals</h3>
-<table>
-<tr><th>Medal</th><th>AMIR</th><th>ALEN</th></tr>
-<tr><td>🥉 Bronze</td><td>Complete climbing</td><td>Strong climbing session</td></tr>
-<tr><td>🥈 Silver</td><td>Feel actual lats climbing</td><td>Good lockoffs</td></tr>
-<tr><td>🥇 Gold</td><td>Controlled body tension</td><td>Planche still strong</td></tr>
-<tr><td>💎 Diamond</td><td>Bouldering carries to pullups</td><td>Better precision + power</td></tr>
-</table>
+  <!-- PROGRESSION -->
+  <h2 class="sec">📈 12-Week Road to Glory</h2>
+  <table class="medal">
+    <tr><th>Medal</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+    <tr><td>🥉 Bronze</td><td class="amir">5 clean pullups</td><td class="alen">Maintain 11 clean MU</td></tr>
+    <tr><td>🥈 Silver</td><td class="amir">Cleaner lat activation</td><td class="alen">5 clapping MU</td></tr>
+    <tr><td>🥇 Gold</td><td class="amir">2 clean muscle ups</td><td class="alen">Stronger tuck planche</td></tr>
+    <tr><td>💎 Diamond</td><td class="amir">5 clean MU + visible back + better HS</td><td class="alen">Cleaner advanced engine</td></tr>
+  </table>
 
-<h2>🍽️ Food System — AMIR</h2>
-<p class="sub">Protein target: 140–180 g / day · Goal: protein early</p>
-<table>
-<tr><th>Breakfast</th><th>Meal</th></tr>
-<tr><td>Option 1</td><td>Oats · Banana · Greek yoghurt · Milk</td></tr>
-<tr><td>Option 2</td><td>Eggs · Toast · Fruit</td></tr>
-<tr><td>Option 3</td><td>Protein shake · Greek yoghurt</td></tr>
-</table>
-<table>
-<tr><th>Lunch / Dinner (rotate)</th><th>Note</th></tr>
-<tr><td>Chicken + Rice</td><td>Excellent default</td></tr>
-<tr><td>Steak + Potatoes</td><td>Excellent</td></tr>
-<tr><td>Charcoal Chicken</td><td>YES</td></tr>
-<tr><td>Adana</td><td>YES</td></tr>
-<tr><td>Schnitzel Wrap Upgrade</td><td>Chicken · wrap · Jarlsberg · tomato · cucumber · lettuce · avocado (opt)</td></tr>
-<tr><td>Sandwiches</td><td>Allowed — improve them: turkey, cheese, protein-focused</td></tr>
-</table>
-<div class="cue"><b>Snacks:</b> Greek yoghurt · Fruit · Eggs · Protein milk · Turkey sandwich</div>
+  <!-- FINAL RULES -->
+  <h2 class="sec">🏁 The Royal Decree (Final Rules)</h2>
+  <table>
+    <tr><th>Person</th><th>🛑 STOP</th><th>✅ START</th></tr>
+    <tr><td class="amir">💙 AMIR</td><td>Shoulder takeover</td><td>Shoulders DOWN · elbows → pockets · chest proud</td></tr>
+    <tr><td class="alen">💗 ALEN</td><td>Only explosive dominance</td><td>Straight-arm strength · controlled planche</td></tr>
+  </table>
 
-<h2>🍽️ Food System — ALEN</h2>
-<p class="sub">Protein upgrade WITHOUT misery · Rule: Protein first. Nutella later.</p>
-<table>
-<tr><th>When</th><th>Eat</th></tr>
-<tr><td>Breakfast (if any)</td><td>Eggs · Toast · Greek yoghurt · Banana</td></tr>
-<tr><td>Random snacker</td><td>Keep it realistic</td></tr>
-<tr><td>Better swaps</td><td>Nuggets sometimes fine — BUT add real protein meals</td></tr>
-<tr><td>Core meals</td><td>Charcoal chicken · Steak · Adana · Rice bowls · Eggs · Sandwiches</td></tr>
-</table>
+  <div class="glory">
+    <div style="font-size:44px;">👑🏆👑</div>
+    <h2>BECOME DANGEROUS</h2>
+    <p>Consistency &gt; hero sessions · Bouldering counts · Skill freshness matters</p>
+    <p>💪 Train hard · 🛌 Recover hard · ⚡ Claim the glory</p>
+    <p class="stamp">⚡ HYPER BEAST SYSTEM v1 — COMPLETE ⚡</p>
+  </div>
 
-<h2>🛌 Recovery System</h2>
-<table>
-<tr><th>Person</th><th>Profile</th><th>Priority</th></tr>
-<tr><td>AMIR</td><td>Night trainer</td><td>Hydration · post-workout protein · sleep (post-WO: protein + carbs + water)</td></tr>
-<tr><td>ALEN</td><td>School athlete</td><td>Food after school · hydration · recovery</td></tr>
-</table>
-<table>
-<tr><th>Both — Metric</th><th>Target</th></tr>
-<tr><td>Rest days</td><td>Min. 1 proper recovery / week</td></tr>
-<tr><td>Sleep</td><td>7–9 hrs</td></tr>
-<tr><td>Hydration</td><td>2–3 L minimum</td></tr>
-<tr><td>Shoulders wrecked</td><td>Reduce volume — DON'T ego through</td></tr>
-</table>
+  <p class="foot">Designed for Amir &amp; Alen · Prodigy Coaching Blueprint · Palette /p/480603</p>
 
-<h2>📈 12-Week Progression Targets</h2>
-<table>
-<tr><th>Medal</th><th>AMIR</th><th>ALEN</th></tr>
-<tr><td>🥉 Bronze</td><td>5 clean pullups</td><td>Maintain 11 clean MU</td></tr>
-<tr><td>🥈 Silver</td><td>Cleaner lat activation</td><td>5 clapping MU</td></tr>
-<tr><td>🥇 Gold</td><td>2 clean muscle ups</td><td>Stronger tuck planche</td></tr>
-<tr><td>💎 Diamond</td><td>5 clean MU + visible back + better HS</td><td>Cleaner advanced engine</td></tr>
-</table>
-
-<h2>🏁 Final Rules</h2>
-<table>
-<tr><th>Person</th><th>STOP</th><th>START</th></tr>
-<tr><td>AMIR</td><td>Shoulder takeover</td><td>Shoulders DOWN · elbows → pockets · chest proud</td></tr>
-<tr><td>ALEN</td><td>Only explosive dominance</td><td>Straight-arm strength · controlled planche progression</td></tr>
-</table>
-<div class="cue"><b>BOTH:</b> Consistency &gt; hero sessions · Bouldering counts · Skill freshness matters · Train hard. Recover hard. Become dangerous. ⚡</div>
-
-<p style="text-align:center;font-weight:800;margin:24px 0;">⚡ HYPER BEAST SYSTEM v1 — COMPLETE ⚡</p>
-
+</div>
 </body>
 </html>
