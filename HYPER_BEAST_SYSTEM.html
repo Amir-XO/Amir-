@@ -7,100 +7,91 @@
 <style>
   :root{
     --peri:#9aa9e3; --lav:#b6afde; --lilac:#d9c6ec; --pink:#f6acd6; --rose:#f9bcec;
-    --ink:#1e2f6f; --plum:#351a50; --wine:#400627;
-    --jet:#0e0e12; --char:#17171d; --steel:#26262f; --grey:#3a3a44; --mist:#8a8a99;
-    --line:#2e2e38;
+    --ink:#1e2f6f; --plum:#351a50; --blue:#3653c3; --mag:#c4119e;
+    --paper:#ffffff; --soft:#faf7fe; --line:#e7e0f2; --text:#2b2540; --mut:#8a82a8;
   }
   *{box-sizing:border-box;}
   body{
     font-family:-apple-system,"SF Pro Display","SF Pro Text",Helvetica,Arial,sans-serif;
-    margin:0;padding:0 0 60px;color:#e9e9f0;line-height:1.55;
+    margin:0;padding:0 0 60px;color:var(--text);line-height:1.55;
     background:
-      radial-gradient(900px 500px at 15% -5%, rgba(154,169,227,.18), transparent 60%),
-      radial-gradient(900px 500px at 100% 5%, rgba(246,172,214,.18), transparent 55%),
-      #0a0a0e;
+      radial-gradient(800px 460px at 10% -5%, rgba(154,169,227,.30), transparent 60%),
+      radial-gradient(800px 460px at 100% 4%, rgba(246,172,214,.30), transparent 55%),
+      linear-gradient(170deg,#f6f3fd 0%, #fdeef8 100%);
   }
   .wrap{max-width:840px;margin:0 auto;padding:0 16px;}
 
   /* HERO */
   .hero{
-    position:relative;margin:24px 0 10px;border-radius:4px;overflow:hidden;
-    background:linear-gradient(135deg,#0e0e12 0%,#17171d 55%,#1c1424 100%);
-    border:1px solid var(--line);text-align:center;padding:44px 24px 38px;
-    box-shadow:0 24px 60px rgba(0,0,0,.6);
+    position:relative;margin:24px 0 10px;border-radius:20px;overflow:hidden;
+    background:linear-gradient(120deg,var(--peri) 0%,var(--lav) 28%,var(--lilac) 52%,var(--pink) 80%,var(--rose) 100%);
+    text-align:center;padding:42px 24px 34px;box-shadow:0 18px 44px rgba(120,80,170,.28);
   }
-  .hero::before{content:"";position:absolute;inset:0;
-    background:linear-gradient(90deg,var(--peri),var(--lav),var(--lilac),var(--pink),var(--rose));
-    height:4px;}
-  .hero .crown{font-size:52px;display:block;margin-bottom:8px;filter:drop-shadow(0 6px 10px rgba(246,172,214,.4));}
-  .hero h1{margin:0;font-size:34px;font-weight:900;letter-spacing:1px;
-    background:linear-gradient(90deg,var(--peri),var(--lilac),var(--pink),var(--rose));
-    -webkit-background-clip:text;background-clip:text;color:transparent;}
-  .hero .sub{margin:10px 0 0;color:var(--mist);font-weight:600;font-size:14px;letter-spacing:.5px;text-transform:uppercase;}
-  .hero .names{margin-top:18px;}
-  .chip{display:inline-block;border-radius:2px;padding:8px 20px;margin:5px;font-size:14px;font-weight:800;letter-spacing:.5px;}
-  .chip.a{background:linear-gradient(120deg,#6b81d6,#9aa9e3);color:#0a0a0e;}
-  .chip.b{background:linear-gradient(120deg,#ef51cd,#f9bcec);color:#0a0a0e;}
+  .hero .crown{font-size:52px;display:block;margin-bottom:6px;filter:drop-shadow(0 5px 8px rgba(64,6,39,.25));}
+  .hero h1{margin:0;font-size:32px;font-weight:900;letter-spacing:.5px;color:#fff;
+    text-shadow:0 2px 12px rgba(53,26,80,.35);}
+  .hero .sub{margin:9px 0 0;color:#fff;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;opacity:.95;}
+  .hero .names{margin-top:16px;}
+  .chip{display:inline-block;border-radius:999px;padding:9px 20px;margin:5px;font-size:15px;font-weight:800;
+    background:rgba(255,255,255,.9);box-shadow:0 6px 14px rgba(80,40,120,.18);}
+  .chip.a{color:var(--blue);} .chip.b{color:var(--mag);}
 
   /* COACH */
-  .coach{background:linear-gradient(135deg,#15151b,#1a1622);border:1px solid var(--line);
-    border-left:4px solid var(--pink);border-radius:4px;padding:18px 22px;margin:16px 0;}
-  .coach h3{margin:0 0 6px;font-size:14px;color:var(--rose);font-weight:800;letter-spacing:1px;text-transform:uppercase;}
-  .coach p{margin:6px 0;font-size:14px;color:#c8c8d6;}
-  .coach b{color:#fff;}
+  .coach{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--peri);
+    border-radius:16px;padding:18px 22px;margin:16px 0;box-shadow:0 10px 26px rgba(120,80,170,.10);}
+  .coach h3{margin:0 0 6px;font-size:13px;color:var(--plum);font-weight:800;letter-spacing:1px;text-transform:uppercase;}
+  .coach p{margin:6px 0;font-size:14px;color:#4a4566;}
+  .coach b{color:var(--plum);}
 
   /* SECTION TITLES */
-  h2.sec{font-size:13px;font-weight:800;margin:38px 0 12px;color:#fff;letter-spacing:2px;
-    text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid var(--line);position:relative;}
-  h2.sec::after{content:"";position:absolute;left:0;bottom:-1px;width:60px;height:2px;
+  h2.sec{font-size:13px;font-weight:900;margin:36px 0 12px;color:var(--plum);letter-spacing:1.5px;
+    text-transform:uppercase;padding-bottom:9px;border-bottom:2px solid var(--line);position:relative;}
+  h2.sec::after{content:"";position:absolute;left:0;bottom:-2px;width:64px;height:2px;
     background:linear-gradient(90deg,var(--peri),var(--pink));}
 
   /* DAY CARDS */
-  .day{background:#101015;border:1px solid var(--line);border-radius:4px;
-       margin:16px 0;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.45);}
-  .day-head{padding:18px 22px;border-bottom:1px solid var(--line);position:relative;}
-  .day-head::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;}
-  .day-head h3{margin:0;font-size:20px;font-weight:900;color:#fff;letter-spacing:.3px;}
-  .day-head .tag{display:block;font-size:12px;font-weight:600;color:var(--mist);margin-top:4px;letter-spacing:.3px;}
+  .day{background:var(--paper);border:1px solid var(--line);border-radius:18px;
+       margin:16px 0;overflow:hidden;box-shadow:0 12px 30px rgba(120,80,170,.12);}
+  .day-head{padding:18px 22px;color:#fff;}
+  .day-head h3{margin:0;font-size:20px;font-weight:900;letter-spacing:.3px;text-shadow:0 2px 8px rgba(53,26,80,.25);}
+  .day-head .tag{display:block;font-size:12px;font-weight:600;margin-top:4px;opacity:.96;}
   .day-body{padding:6px 20px 20px;}
-  .d-mon .day-head::before{background:linear-gradient(180deg,#6b81d6,#9aa9e3);}
-  .d-tue .day-head::before{background:linear-gradient(180deg,#8579c7,#b6afde);}
-  .d-wed .day-head::before{background:linear-gradient(180deg,#a071cf,#d9c6ec);}
-  .d-thu .day-head::before{background:linear-gradient(180deg,#ec54aa,#f6acd6);}
-  .d-fri .day-head::before{background:linear-gradient(180deg,#ef51cd,#f9bcec);}
-  .d-sat .day-head::before{background:linear-gradient(180deg,#7c3ebb,#f6acd6);}
+  .d-mon .day-head{background:linear-gradient(115deg,#6b81d6,#9aa9e3);}
+  .d-tue .day-head{background:linear-gradient(115deg,#8579c7,#b6afde);}
+  .d-wed .day-head{background:linear-gradient(115deg,#a071cf,#d9c6ec);}
+  .d-thu .day-head{background:linear-gradient(115deg,#ec54aa,#f6acd6);}
+  .d-fri .day-head{background:linear-gradient(115deg,#ef51cd,#f9bcec);}
+  .d-sat .day-head{background:linear-gradient(115deg,#7c3ebb,#f6acd6);}
 
-  h4{font-size:13px;font-weight:800;margin:18px 0 8px;color:var(--lilac);letter-spacing:.8px;text-transform:uppercase;}
+  h4{font-size:13px;font-weight:800;margin:18px 0 8px;color:var(--ink);letter-spacing:.6px;text-transform:uppercase;}
 
-  /* SHARP TABLES */
+  /* SHARP TABLES (light) */
   table{border-collapse:collapse;width:100%;margin:6px 0 14px;font-size:13.5px;
-        background:#0c0c11;border:1px solid var(--line);}
-  th{background:#000;color:#fff;text-align:left;font-weight:800;padding:10px 12px;
-     font-size:12px;letter-spacing:.6px;text-transform:uppercase;border:1px solid var(--line);border-bottom:2px solid var(--grey);}
-  td{padding:9px 12px;border:1px solid var(--line);vertical-align:top;color:#d6d6e2;}
-  tbody tr:nth-child(odd){background:#121218;}
-  tbody tr:nth-child(even){background:#0c0c11;}
-  th.amir{color:#9aa9e3;} th.alen{color:#f9bcec;}
-  td.amir{color:#a3b0e5;font-weight:700;} td.alen{color:#f593e0;font-weight:700;}
-  td.ex{color:#fff;font-weight:600;}
+        background:var(--paper);border:1px solid var(--line);}
+  th{background:linear-gradient(120deg,var(--ink),var(--plum));color:#fff;text-align:left;font-weight:800;
+     padding:10px 12px;font-size:12px;letter-spacing:.5px;text-transform:uppercase;border:1px solid var(--plum);}
+  td{padding:9px 12px;border:1px solid var(--line);vertical-align:top;color:var(--text);}
+  tbody tr:nth-child(odd){background:var(--soft);}
+  tbody tr:nth-child(even){background:var(--paper);}
+  th.amir{color:#cfe0ff;} th.alen{color:#ffd6f3;}
+  td.amir{color:var(--blue);font-weight:700;} td.alen{color:var(--mag);font-weight:700;}
+  td.ex{color:#1a1530;font-weight:600;}
 
   /* CUE */
-  .cue{background:linear-gradient(135deg,#141019,#1a1320);border:1px solid var(--line);
-       border-left:3px solid var(--rose);padding:9px 14px;margin:8px 0 14px;font-size:13px;color:#c8c8d6;border-radius:3px;}
-  .cue b{color:#fff;}
+  .cue{background:linear-gradient(120deg,#f3eefc,#fdeef8);border:1px solid var(--line);
+       border-left:4px solid var(--pink);padding:9px 14px;margin:8px 0 14px;font-size:13px;color:#4a4566;border-radius:8px;}
+  .cue b{color:var(--plum);}
 
-  .medal td:first-child{font-weight:800;white-space:nowrap;color:#fff;}
+  .medal td:first-child{font-weight:800;white-space:nowrap;color:#1a1530;}
 
   /* GLORY */
-  .glory{margin:34px 0 0;border:1px solid var(--line);border-radius:4px;padding:36px 24px;text-align:center;
-    background:linear-gradient(135deg,#0e0e12,#1a1320);position:relative;overflow:hidden;}
-  .glory::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
-    background:linear-gradient(90deg,var(--peri),var(--pink));}
-  .glory h2{margin:6px 0;font-size:28px;font-weight:900;letter-spacing:2px;
-    background:linear-gradient(90deg,var(--peri),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .glory p{margin:5px 0;font-weight:600;color:#c8c8d6;}
-  .glory .stamp{margin-top:14px;font-size:16px;font-weight:800;color:#fff;letter-spacing:1px;}
-  .foot{text-align:center;color:#55555f;font-size:11px;margin-top:18px;letter-spacing:.5px;}
+  .glory{margin:34px 0 0;border-radius:20px;padding:34px 24px;text-align:center;
+    background:linear-gradient(120deg,var(--peri),var(--pink));color:#fff;
+    box-shadow:0 16px 38px rgba(120,80,170,.26);}
+  .glory h2{margin:6px 0;font-size:26px;font-weight:900;letter-spacing:1.5px;color:#fff;text-shadow:0 2px 8px rgba(53,26,80,.3);}
+  .glory p{margin:5px 0;font-weight:700;color:#fff;opacity:.96;}
+  .glory .stamp{margin-top:14px;font-size:16px;font-weight:900;color:#fff;letter-spacing:.5px;}
+  .foot{text-align:center;color:var(--mut);font-size:11px;margin-top:18px;letter-spacing:.5px;}
 </style>
 </head>
 <body>
@@ -111,8 +102,8 @@
     <h1>HYPER BEAST SYSTEM</h1>
     <p class="sub">Calisthenics · Strength · Skill · Glory · v1</p>
     <div class="names">
-      <span class="chip a">💪 AMIR</span>
-      <span class="chip b">⚡ ALEN</span>
+      <span class="chip a">🦍 AMIR</span>
+      <span class="chip b">🐅 ALEN</span>
     </div>
   </div>
 
@@ -120,17 +111,17 @@
     <h3>🎙️ Coach's Note — Prodigy Desk</h3>
     <p>Listen up, kings. 👑 This is the blueprint — a <b>battle plan</b>, not a wishlist.
     Every rep is a brick in the temple. We don't chase pain, we chase <b>mastery</b>.
-    Amir — your throne is built on clean pulls and a rebuilt left side. 💙
-    Alen — yours on straight-arm strength and controlled fire. 🔥</p>
+    🦍 Amir — your throne is built on clean pulls and a rebuilt left side.
+    🐅 Alen — yours on straight-arm strength and controlled fire. 🔥</p>
     <p><b>Consistency &gt; hero sessions. Train hard. Recover hard. Become dangerous.</b></p>
   </div>
 
   <h2 class="sec">🎯 The Mission — Hybrid Beast Physique</h2>
   <table>
     <tr><th>🏗️ Build For</th><th>🤸 Skill Targets</th></tr>
-    <tr><td class="ex">💪 Bigger chest</td><td class="ex">🆙 Muscle ups</td></tr>
+    <tr><td class="ex">🫀 Bigger chest</td><td class="ex">🆙 Muscle ups</td></tr>
     <tr><td class="ex">🦅 Wider shoulders</td><td class="ex">🤚 Handstands</td></tr>
-    <tr><td class="ex">🦋 Bigger lats</td><td class="ex">✈️ Planche progression</td></tr>
+    <tr><td class="ex">🦇 Bigger lats</td><td class="ex">✈️ Planche progression</td></tr>
     <tr><td class="ex">⛓️ Stronger pull chain</td><td class="ex">🧗 Bouldering athlete build</td></tr>
   </table>
 
@@ -142,8 +133,8 @@
     <tr><td class="ex">⏱️ Normal rest</td><td>60–90 sec</td></tr>
     <tr><td class="ex">⏳ Heavy / skill rest</td><td>2–3 min</td></tr>
     <tr><td class="ex">🆙 Muscle up rule</td><td>NEVER kill yourself before MUs — skill stays fresh</td></tr>
-    <tr><td class="ex">💙 AMIR pull</td><td>Shoulders DOWN → elbows to pockets</td></tr>
-    <tr><td class="ex">💗 ALEN pull</td><td>Explosive but controlled</td></tr>
+    <tr><td class="ex">🦍 AMIR pull</td><td>Shoulders DOWN → elbows to pockets</td></tr>
+    <tr><td class="ex">🐅 ALEN pull</td><td>Explosive but controlled</td></tr>
   </table>
 
   <h2 class="sec">🗓️ The Week of Kings</h2>
@@ -152,15 +143,15 @@
     <tr><td class="ex">🔵 MON</td><td>Pull + Lat Rebuild</td></tr>
     <tr><td class="ex">🟣 TUE</td><td>Push + Handstand + Planche</td></tr>
     <tr><td class="ex">🟢 WED</td><td>Recovery + Light Skill</td></tr>
-    <tr><td class="ex">🩷 THU</td><td>Muscle Up Engine</td></tr>
-    <tr><td class="ex">💖 FRI</td><td>Hyper Beast — Together Session</td></tr>
+    <tr><td class="ex">🌸 THU</td><td>Muscle Up Engine</td></tr>
+    <tr><td class="ex">💥 FRI</td><td>Hyper Beast — Together Session</td></tr>
     <tr><td class="ex">🧗 SAT</td><td>Bouldering + Skill Day</td></tr>
     <tr><td class="ex">😴 SUN</td><td>Full Rest — Recover the Crown</td></tr>
   </table>
 
   <!-- MONDAY -->
   <div class="day d-mon">
-    <div class="day-head"><h3>🔵 Monday — Pull + Lat Rebuild 🦋</h3>
+    <div class="day-head"><h3>🔵 Monday — Pull + Lat Rebuild 🦇</h3>
       <span class="tag">Pull strength · Lat activation · MU foundation · Amir left-side rebuild</span></div>
     <div class="day-body">
       <h4>🔥 Warmup + Activation</h4>
@@ -176,7 +167,7 @@
 
       <h4>🏋️ Main Pull Block</h4>
       <table>
-        <tr><th>Exercise</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th><th>Rest</th></tr>
+        <tr><th>Exercise</th><th class="amir">🦍 AMIR</th><th class="alen">🐅 ALEN</th><th>Rest</th></tr>
         <tr><td class="ex">Pullups (strict)</td><td class="amir">4 / 3 / 3 / 2 / 1</td><td class="alen">5 / 4 / 3 / 3 / 2</td><td>2 min</td></tr>
         <tr><td class="ex">Archer Pullups</td><td class="amir">2 × 2–4 (LEFT)</td><td class="alen">2 × 3–5 each</td><td>90 sec</td></tr>
         <tr><td class="ex">Australian Rows</td><td class="amir">2 × 10–12 slow</td><td class="alen">2 × 12–15</td><td>60 sec</td></tr>
@@ -187,7 +178,7 @@
 
       <h4>🏆 Monday Medals</h4>
       <table class="medal">
-        <tr><th>Medal</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+        <tr><th>Medal</th><th class="amir">🦍 AMIR</th><th class="alen">🐅 ALEN</th></tr>
         <tr><td>🥉 Bronze</td><td class="amir">4/3/3/2/1 clean</td><td class="alen">5/4/3/3/2 clean</td></tr>
         <tr><td>🥈 Silver</td><td class="amir">Feel actual lats</td><td class="alen">Explosive reps</td></tr>
         <tr><td>🥇 Gold</td><td class="amir">Cleaner pull mechanics</td><td class="alen">Higher chest pull</td></tr>
@@ -212,7 +203,7 @@
 
       <h4>🏋️ Main Push Block</h4>
       <table>
-        <tr><th>Exercise</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th><th>Rest</th></tr>
+        <tr><th>Exercise</th><th class="amir">🦍 AMIR</th><th class="alen">🐅 ALEN</th><th>Rest</th></tr>
         <tr><td class="ex">Dips</td><td class="amir">4 × 10 (quality)</td><td class="alen">4 × 12–15</td><td>90 sec</td></tr>
         <tr><td class="ex">Pushups</td><td class="amir">3 × 12–20</td><td class="alen">3 × 20–30</td><td>60 sec</td></tr>
         <tr><td class="ex">Pike Pushups</td><td class="amir">3 × 6–10</td><td class="alen">3 × 8–12</td><td>90 sec</td></tr>
@@ -220,7 +211,7 @@
 
       <h4>🤸 Handstand Block</h4>
       <table>
-        <tr><th>Work</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+        <tr><th>Work</th><th class="amir">🦍 AMIR</th><th class="alen">🐅 ALEN</th></tr>
         <tr><td class="ex">Wall HS Hold</td><td class="amir">5 × 20–30 sec</td><td>—</td></tr>
         <tr><td class="ex">Wall Shoulder Taps</td><td class="amir">3 × 4–8</td><td>—</td></tr>
         <tr><td class="ex">Wall HSPU</td><td>—</td><td class="alen">3 × 3–6 (stop before ache)</td></tr>
@@ -238,7 +229,7 @@
 
       <h4>🏆 Tuesday Medals</h4>
       <table class="medal">
-        <tr><th>Medal</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+        <tr><th>Medal</th><th class="amir">🦍 AMIR</th><th class="alen">🐅 ALEN</th></tr>
         <tr><td>🥉 Bronze</td><td class="amir">Complete wall work</td><td class="alen">Complete planche work</td></tr>
         <tr><td>🥈 Silver</td><td class="amir">5 sec clean balance</td><td class="alen">4 tuck planche pushups</td></tr>
         <tr><td>🥇 Gold</td><td class="amir">Cleaner body control</td><td class="alen">Longer holds</td></tr>
@@ -256,8 +247,8 @@
         <tr><th>Item</th><th>Dose</th></tr>
         <tr><td class="ex">🧘 Mobility</td><td>10–15 min</td></tr>
         <tr><td class="ex">🪢 Dead Hang</td><td>2 × 20 sec</td></tr>
-        <tr><td class="ex">💗 Chest Stretch</td><td>30 sec each</td></tr>
-        <tr><td class="ex">🦋 Lat Stretch</td><td>30 sec</td></tr>
+        <tr><td class="ex">🫁 Chest Stretch</td><td>30 sec each</td></tr>
+        <tr><td class="ex">🦇 Lat Stretch</td><td>30 sec</td></tr>
         <tr><td class="ex">🤸 Light Handstand (opt.)</td><td>5 min</td></tr>
         <tr><td class="ex">🚶 Walk</td><td>15–30 min</td></tr>
         <tr><td class="ex">🍗 Food priority</td><td>Protein · Hydration · Recovery</td></tr>
@@ -267,7 +258,7 @@
 
   <!-- THURSDAY -->
   <div class="day d-thu">
-    <div class="day-head"><h3>🩷 Thursday — Muscle Up Engine 🆙</h3>
+    <div class="day-head"><h3>🌸 Thursday — Muscle Up Engine 🆙</h3>
       <span class="tag">Fresh skill · Explosive pull · NOT exhaustion</span></div>
     <div class="day-body">
       <h4>🔥 Warmup</h4>
@@ -280,19 +271,19 @@
 
       <h4>👑 Muscle Up Block — FIRST (fresh!)</h4>
       <table>
-        <tr><th>Block</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th><th>Rest</th></tr>
+        <tr><th>Block</th><th class="amir">🦍 AMIR</th><th class="alen">🐅 ALEN</th><th>Rest</th></tr>
         <tr><td class="ex">Muscle Ups</td><td class="amir">3–5 attempts MAX</td><td class="alen">4–6 attempts</td><td>2–3 min</td></tr>
         <tr><td class="ex">Explosive Pullups</td><td class="amir">2 × 2–3</td><td class="alen">2 × 4–5</td><td>2 min</td></tr>
         <tr><td class="ex">Straight Bar Dips</td><td class="amir">3 × 5–8</td><td class="alen">3 × 8–12</td><td>—</td></tr>
         <tr><td class="ex">Hollow Hold</td><td class="amir">3 × 20–30 sec</td><td class="alen">3 × 30–45 sec</td><td>—</td></tr>
       </table>
-      <div class="cue">💙 AMIR goal: <b>cleaner, less kip.</b> &nbsp; 💗 ALEN goal: <b>sharp, explosive.</b></div>
+      <div class="cue">🦍 AMIR goal: <b>cleaner, less kip.</b> &nbsp; 🐅 ALEN goal: <b>sharp, explosive.</b></div>
     </div>
   </div>
 
   <!-- FRIDAY -->
   <div class="day d-fri">
-    <div class="day-head"><h3>💖 Friday — Hyper Beast (Together) ⚡</h3>
+    <div class="day-head"><h3>💥 Friday — Hyper Beast (Together) ⚡</h3>
       <span class="tag">Train together · Strength · Fun · Explosive · 7.5–8/10</span></div>
     <div class="day-body">
       <h4>🔥 1. Warmup</h4>
@@ -307,7 +298,7 @@
 
       <h4>💥 2. Power Block</h4>
       <table>
-        <tr><th>Exercise</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th><th>Rest</th></tr>
+        <tr><th>Exercise</th><th class="amir">🦍 AMIR</th><th class="alen">🐅 ALEN</th><th>Rest</th></tr>
         <tr><td class="ex">Muscle Ups (fresh)</td><td class="amir">3 attempts</td><td class="alen">4 attempts</td><td>2–3 min</td></tr>
         <tr><td class="ex">Explosive Pullups</td><td class="amir">2 × 2–3</td><td class="alen">2 × 4–6</td><td>—</td></tr>
         <tr><td class="ex">Dips</td><td class="amir">3 × 8–10</td><td class="alen">3 × 12–15</td><td>—</td></tr>
@@ -315,14 +306,14 @@
 
       <h4>🫸 3. Push Block</h4>
       <table>
-        <tr><th>Exercise</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+        <tr><th>Exercise</th><th class="amir">🦍 AMIR</th><th class="alen">🐅 ALEN</th></tr>
         <tr><td class="ex">Pushups</td><td class="amir">2 × 15–20</td><td class="alen">2 × 20–30</td></tr>
         <tr><td class="ex">Pike Pushups</td><td class="amir">2 × 6–10</td><td class="alen">2 × 8–12</td></tr>
       </table>
 
       <h4>🤸 4. Handstand Block</h4>
       <table>
-        <tr><th>Work</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+        <tr><th>Work</th><th class="amir">🦍 AMIR</th><th class="alen">🐅 ALEN</th></tr>
         <tr><td class="ex">Wall Holds</td><td class="amir">3 × 20–30 sec</td><td>—</td></tr>
         <tr><td class="ex">Freestanding</td><td class="amir">5 min</td><td class="alen">freestanding work</td></tr>
         <tr><td class="ex">Wall HSPU</td><td>—</td><td class="alen">2 × 3–5</td></tr>
@@ -330,7 +321,7 @@
 
       <h4>🎯 5. Core Block</h4>
       <table>
-        <tr><th>Exercise</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+        <tr><th>Exercise</th><th class="amir">🦍 AMIR</th><th class="alen">🐅 ALEN</th></tr>
         <tr><td class="ex">Hanging Leg Raises</td><td class="amir">2 × 8–10</td><td class="alen">2 × 12–15</td></tr>
         <tr><td class="ex">Hollow Hold</td><td class="amir">2 × 20 sec</td><td class="alen">2 × 30 sec</td></tr>
       </table>
@@ -338,7 +329,7 @@
 
       <h4>🏆 Friday Medals</h4>
       <table class="medal">
-        <tr><th>Medal</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+        <tr><th>Medal</th><th class="amir">🦍 AMIR</th><th class="alen">🐅 ALEN</th></tr>
         <tr><td>🥉 Bronze</td><td class="amir">Complete session</td><td class="alen">Complete clean</td></tr>
         <tr><td>🥈 Silver</td><td class="amir">Cleaner MU attempt</td><td class="alen">Explosive work sharp</td></tr>
         <tr><td>🥇 Gold</td><td class="amir">Stronger pull feeling</td><td class="alen">Planche strength unaffected</td></tr>
@@ -364,13 +355,13 @@
       <h4>🪨 2. Bouldering Session</h4>
       <table>
         <tr><th>Climber</th><th>Focus</th></tr>
-        <tr><td class="amir">💙 AMIR</td><td>DON'T shoulder-curl everything. Use feet, body tension, chest closer to wall, shoulders DOWN, elbows → pockets. <b>Goal: actually FEEL lats.</b></td></tr>
-        <tr><td class="alen">💗 ALEN</td><td>Overhang, lockoffs, controlled power. <b>Goal: athletic climbing.</b></td></tr>
+        <tr><td class="amir">🦍 AMIR</td><td>DON'T shoulder-curl everything. Use feet, body tension, chest closer to wall, shoulders DOWN, elbows → pockets. <b>Goal: actually FEEL lats.</b></td></tr>
+        <tr><td class="alen">🐅 ALEN</td><td>Overhang, lockoffs, controlled power. <b>Goal: athletic climbing.</b></td></tr>
       </table>
 
       <h4>🤸 3. Skill Block (after bouldering)</h4>
       <table>
-        <tr><th>Skill</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+        <tr><th>Skill</th><th class="amir">🦍 AMIR</th><th class="alen">🐅 ALEN</th></tr>
         <tr><td class="ex">Handstand</td><td class="amir">5–10 min practice</td><td>—</td></tr>
         <tr><td class="ex">Muscle Up Technique</td><td class="amir">2–3 clean attempts</td><td>—</td></tr>
         <tr><td class="ex">Planche (light)</td><td>—</td><td class="alen">light work</td></tr>
@@ -380,7 +371,7 @@
 
       <h4>🏆 Saturday Medals</h4>
       <table class="medal">
-        <tr><th>Medal</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+        <tr><th>Medal</th><th class="amir">🦍 AMIR</th><th class="alen">🐅 ALEN</th></tr>
         <tr><td>🥉 Bronze</td><td class="amir">Complete climbing</td><td class="alen">Strong climbing session</td></tr>
         <tr><td>🥈 Silver</td><td class="amir">Feel actual lats climbing</td><td class="alen">Good lockoffs</td></tr>
         <tr><td>🥇 Gold</td><td class="amir">Controlled body tension</td><td class="alen">Planche still strong</td></tr>
@@ -390,7 +381,7 @@
   </div>
 
   <!-- FOOD AMIR -->
-  <h2 class="sec">🍽️ Fuel System — 💙 AMIR</h2>
+  <h2 class="sec">🍽️ Fuel System — 🦍 AMIR</h2>
   <div class="cue">🎯 Protein target: <b>140–180 g / day</b> · Eat protein <b>early</b>. Fuel the throne.</div>
   <table>
     <tr><th>🍳 Breakfast</th><th>Meal</th></tr>
@@ -410,7 +401,7 @@
   <div class="cue">🥪 <b>Snacks:</b> 🥛 Greek yoghurt · 🍓 Fruit · 🥚 Eggs · 🥛 Protein milk · 🦃 Turkey sandwich</div>
 
   <!-- FOOD ALEN -->
-  <h2 class="sec">🍽️ Fuel System — 💗 ALEN</h2>
+  <h2 class="sec">🍽️ Fuel System — 🐅 ALEN</h2>
   <div class="cue">🎯 Protein upgrade WITHOUT misery · Rule: <b>Protein first 🍗 — Nutella later 🍫</b></div>
   <table>
     <tr><th>When</th><th>Eat</th></tr>
@@ -424,8 +415,8 @@
   <h2 class="sec">🛌 Recovery System</h2>
   <table>
     <tr><th>Person</th><th>Profile</th><th>Priority</th></tr>
-    <tr><td class="amir">💙 AMIR</td><td>🌙 Night trainer</td><td>💧 Hydration · 🍗 post-WO protein · 😴 sleep (post-WO: protein + carbs + water)</td></tr>
-    <tr><td class="alen">💗 ALEN</td><td>🎒 School athlete</td><td>🍽️ Food after school · 💧 hydration · 🛌 recovery</td></tr>
+    <tr><td class="amir">🦍 AMIR</td><td>🌙 Night trainer</td><td>💧 Hydration · 🍗 post-WO protein · 😴 sleep (post-WO: protein + carbs + water)</td></tr>
+    <tr><td class="alen">🐅 ALEN</td><td>🎒 School athlete</td><td>🍽️ Food after school · 💧 hydration · 🛌 recovery</td></tr>
   </table>
   <table>
     <tr><th>👑 Both — Metric</th><th>Target</th></tr>
@@ -438,7 +429,7 @@
   <!-- PROGRESSION -->
   <h2 class="sec">📈 12-Week Road to Glory</h2>
   <table class="medal">
-    <tr><th>Medal</th><th class="amir">💙 AMIR</th><th class="alen">💗 ALEN</th></tr>
+    <tr><th>Medal</th><th class="amir">🦍 AMIR</th><th class="alen">🐅 ALEN</th></tr>
     <tr><td>🥉 Bronze</td><td class="amir">5 clean pullups</td><td class="alen">Maintain 11 clean MU</td></tr>
     <tr><td>🥈 Silver</td><td class="amir">Cleaner lat activation</td><td class="alen">5 clapping MU</td></tr>
     <tr><td>🥇 Gold</td><td class="amir">2 clean muscle ups</td><td class="alen">Stronger tuck planche</td></tr>
@@ -449,15 +440,15 @@
   <h2 class="sec">🏁 The Royal Decree (Final Rules)</h2>
   <table>
     <tr><th>Person</th><th>🛑 STOP</th><th>✅ START</th></tr>
-    <tr><td class="amir">💙 AMIR</td><td>Shoulder takeover</td><td>Shoulders DOWN · elbows → pockets · chest proud</td></tr>
-    <tr><td class="alen">💗 ALEN</td><td>Only explosive dominance</td><td>Straight-arm strength · controlled planche</td></tr>
+    <tr><td class="amir">🦍 AMIR</td><td>Shoulder takeover</td><td>Shoulders DOWN · elbows → pockets · chest proud</td></tr>
+    <tr><td class="alen">🐅 ALEN</td><td>Only explosive dominance</td><td>Straight-arm strength · controlled planche</td></tr>
   </table>
 
   <div class="glory">
     <div style="font-size:44px;">👑🏆👑</div>
     <h2>BECOME DANGEROUS</h2>
     <p>Consistency &gt; hero sessions · Bouldering counts · Skill freshness matters</p>
-    <p>💪 Train hard · 🛌 Recover hard · ⚡ Claim the glory</p>
+    <p>🦍 Train hard · 🛌 Recover hard · 🐅 Claim the glory</p>
     <p class="stamp">⚡ HYPER BEAST SYSTEM v1 — COMPLETE ⚡</p>
   </div>
 
